@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhivinayak Automobile Workshop | कार सर्विस सेंटर, देवली</title>
+    <style>
+        /* सामान्य स्टाइलिंग */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* नेविगेशन बार */
+        header {
+            background-color: #1a202c;
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #f59e0b;
+        }
+        .logo span {
+            color: #fff;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f59e0b;
+        }
+
+        /* हीरो सेक्शन */
+        .hero {
+            background: linear-gradient(rgba(26, 32, 44, 0.8), rgba(26, 32, 44, 0.85)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1350&q=80') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #f59e0b;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: #1a202c;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #d97706;
+            color: #fff;
+        }
+
+        /* सेक्शन जनरल */
+        section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #1a202c;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #f59e0b;
+            margin: 10px auto 0;
+        }
+
+        /* सर्विसेज ग्रिड */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid #f59e0b;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        /* बुकिंग फॉर्म और संपर्क */
+        .booking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .contact-info h3 {
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+        .contact-info p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        /* फुटर */
+        footer {
+            background-color: #1a202c;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* मोबाइल रिस्पॉन्सिव */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- हेडर -->
+    <header>
+        <div class="logo">Siddhivinayak <span>Car Workshop</span></div>
+        <nav>
+            <a href="#home">होम</a>
+            <a href="#services">कार सेवाएं</a>
+            <a href="#booking">सर्विस बुक करें</a>
+            <a href="#contact">संपर्क</a>
+        </nav>
+    </header>
+
+    <!-- हीरो सेक्शन -->
+    <div class="hero" id="home">
+        <h1>मल्टी-ब्रांड कार सर्विस और रिपेयर सेंटर</h1>
+        <p>सभी प्रकार की पेट्रोल, डीजल और CNG कारों की संपूर्ण सर्विसिंग, इंजन रिपेयर, कंप्यूटर स्कैनिंग और AC वर्क — अनुभवी मैकेनिकों द्वारा।</p>
+        <a href="#booking" class="btn">कार सर्विस बुक करें</a>
+    </div>
+
+    <!-- हमारी सेवाएं -->
+    <section id="services">
+        <h2 class="section-title">हमारी फोर-व्हीलर सेवाएं</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>पीरियोडिक कार सर्विस</h3>
+                <p>इंजन ऑयल, ऑयल फिल्टर, एयर और AC फिल्टर रिप्लेसमेंट व संपूर्ण कार चेकअप।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>कंप्यूटर कार स्कैनिंग</h3>
+                <p>OBD स्कैनर द्वारा चेक इंजन लाइट, सेंसर फॉल्ट और इलेक्ट्रॉनिक समस्याओं की सटीक जांच।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>इंजन और क्लच ओवरहॉल</h3>
+                <p>इंजन रिपेयरिंग, क्लच प्लेट सेट, टाइमिंग बेल्ट और गियरबॉक्स की विश्वसनीय मरम्मत।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+                <h3>कार AC सर्विस और गैस रिफिल</h3>
+                <p>AC कूलिंग कॉइल सफाई, कंप्रेसर जांच, लीकेज रिपेयर और R134a गैस चार्जिंग।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛞</div>
+                <h3>ब्रेक और सस्पेंशन वर्क</h3>
+                <p>ब्रेक पैड, डिस्क, शॉकर, बुश और स्टेयरिंग सस्पेंशन की संपूर्ण मरम्मत।</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <h3>कार वॉशिंग और क्लीनिंग</h3>
+                <p>हाई-प्रेशर फोम वॉश, अंडरबॉडी क्लीनिंग और इंटीरियर वैक्यूम सफाई।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- बुकिंग और संपर्क -->
+    <section id="booking">
+        <h2 class="section-title">कार सर्विस अपॉइंटमेंट & संपर्क</h2>
+        <div class="booking-container">
+            <!-- फॉर्म -->
+            <div>
+                <form id="serviceForm" onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <label>कस्टमर का नाम *</label>
+                        <input type="text" id="custName" placeholder="अपना नाम लिखें" required>
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाइल नंबर *</label>
+                        <input type="tel" id="custPhone" placeholder="10 अंकों का नंबर" required>
+                    </div>
+                    <div class="form-group">
+                        <label>कार का नाम / मॉडल *</label>
+                        <input type="text" id="vehicleModel" placeholder="जैसे: Swift, Bolero, Creta, Innova..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>फ्यूल टाइप</label>
+                        <select id="fuelType">
+                            <option value="डीजल (Diesel)">डीजल (Diesel)</option>
+                            <option value="पेट्रोल (Petrol)">पेट्रोल (Petrol)</option>
+                            <option value="पेट्रोल + CNG">पेट्रोल + CNG</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>सर्विस चुनें</label>
+                        <select id="serviceType">
+                            <option value="जनरल कार सर्विस">जनरल कार सर्विस</option>
+                            <option value="इंजन / क्लच रिपेयर">इंजन / क्लच रिपेयर</option>
+                            <option value="कंप्यूटर स्कैनिंग">कंप्यूटर स्कैनिंग</option>
+                            <option value="कार AC सर्विस / गैस">कार AC सर्विस / गैस</option>
+                            <option value="ब्रेक / सस्पेंशन वर्क">ब्रेक / सस्पेंशन वर्क</option>
+                            <option value="कार वॉशिंग / क्लीनिंग">कार वॉशिंग / क्लीनिंग</option>
+                            <option value="अन्य समस्या">अन्य समस्या</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>समस्या का विवरण (वैकल्पिक)</label>
+                        <textarea id="problemDesc" rows="3" placeholder="कार में क्या दिक्कत आ रही है?"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">WhatsApp पर बुकिंग भेजें</button>
+                </form>
+            </div>
+
+            <!-- पता और जानकारी -->
+            <div class="contact-info" id="contact">
+                <h3>वर्कशॉप का पता और समय</h3>
+                <p><strong>🏢 नाम:</strong> Siddhivinayak Automobile Workshop (Car Care)</p>
+                <p><strong>📍 पता:</strong> मोटर मार्केट / कुचलवाड़ा रोड, देवली (राजस्थान)</p>
+                <p><strong>📞 फ़ोन / WhatsApp:</strong> +91 96670 5922</p>
+                <p><strong>⏰ खुलने का समय:</strong> सुबह 9:00 बजे से शाम 8:00 बजे तक (सोमवार - रविवार)</p>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                <p style="color: #555; font-size: 0.95rem;">
+                    * सभी प्रमुख कार कंपनियों (Maruti, Hyundai, Mahindra, Tata, Toyota, Honda आदि) की रिपेयरिंग और जेनुइन स्पेयर पार्ट्स उपलब्ध।
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- फुटर -->
+    <footer>
+        <p>&copy; 2026 Siddhivinayak Automobile Workshop, देवली. सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <!-- WhatsApp बुकिंग स्क्रिप्ट -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const workshopNumber = "91+9667059222"; 
+
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const vehicle = document.getElementById('vehicleModel').value;
+            const fuel = document.getElementById('fuelType').value;
+            const service = document.getElementById('serviceType').value;
+            const desc = document.getElementById('problemDesc').value;
+
+            const message = `*नई कार सर्विस बुकिंग - Siddhivinayak Workshop*%0A%0A` +
+                            `*नाम:* ${name}%0A` +
+                            `*मोबाइल:* ${phone}%0A` +
+                            `*कार मॉडल:* ${vehicle}%0A` +
+                            `*फ्यूल टाइप:* ${fuel}%0A` +
+                            `*सर्विस:* ${service}%0A` +
+                            `*विवरण:* ${desc ? desc : 'कोई नहीं'}`;
+
+            const whatsappURL = `https://wa.me/${workshopNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
